@@ -45,9 +45,17 @@ Use a new name for each run. `--cpu` costs no GPU quota.
 
 ## Budget
 
-The published baseline is 120,000 steps, ~3.5 h on an RTX 4090. A T4 is several times slower.
+The published baseline is 120,000 steps, ~3.5 h on an RTX 4090.
+Measured on one Kaggle T4 on 2026-12-24, with random data, batch 64, `float16`:
 
-<!-- timing -->
+| GRU | Time per 10,000 steps | 120,000 steps | GPU memory |
+| --- | --- | --- | --- |
+| 3 × 256 | 7 to 11 min | 1.4 to 2.3 h | 2 GB |
+| 3 × 512 | 12 to 19 min | 2.4 to 3.8 h | 2 GB |
+| 5 × 768 (baseline) | 24 to 40 min | 4.8 to 8 h | 3 GB |
+
+The range is for trials padded to 600 or 1,000 time steps. Data loading, augmentation and
+validation come on top, so plan the full baseline over two sessions with `--resume`.
 
 Spend the week's hours on short runs that answer one question each, and one long run at the end.
 If Kaggle is not enough, rent an RTX 4090 by the hour (RunPod, Vast.ai): the same `b2t.train`

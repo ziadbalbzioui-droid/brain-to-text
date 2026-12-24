@@ -16,12 +16,13 @@ Data and benchmark: [Brain-to-Text '25](https://www.kaggle.com/competitions/brai
 
 | Reference point | Test WER | Rank it gives |
 | --- | --- | --- |
-| Winner (private leaderboard) | 1.4% | 1 |
+| Winner | ~1.5% | 1 |
 | Organisers' baseline (their 5-gram language model needs ~300 GB of RAM) | 6.7% | 42 |
 | **My goal** | **10%** | **56** |
 | First real submission | 25% | 112 |
 
-The competition closed on 31 December 2025, so these ranks are for comparison only.
+The competition closed on 31 December 2025, so these ranks are for comparison only
+(computed on the public leaderboard file).
 
 ## Results
 
