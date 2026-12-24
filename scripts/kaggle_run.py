@@ -35,7 +35,8 @@ if {resume}:
         sys.exit(f"expected one last.pt to resume from, found {{found}}")
     cmd += ["--resume", str(found[0])]
 print("commit {commit} |", *cmd, flush=True)
-sys.exit(subprocess.run(cmd, cwd=code, env={{**os.environ, "PYTHONPATH": str(code / "src")}}).returncode)
+env = {{**os.environ, "PYTHONPATH": str(code / "src")}}
+sys.exit(subprocess.run(cmd, cwd=code, env=env).returncode)
 '''
 
 

@@ -1,19 +1,16 @@
 """Find the data, whether we run on the Mac or on Kaggle."""
 
-import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SESSION = re.compile(r"t15\.\d{4}\.\d{2}\.\d{2}")
 
 
 def data_dir() -> Path:
     """The folder that holds one sub-folder per session."""
     for root in (REPO / "data", Path("/kaggle/input")):
         if root.exists():
-            for path in sorted(root.rglob("t15.*")):
-                if path.is_dir() and SESSION.fullmatch(path.name):
-                    return path.parent
+            for file in root.rglob("t15.*/data_train.hdf5"):
+                return file.parent.parent
     raise FileNotFoundError("No session found. On the Mac, run: uv run python scripts/get_data.py")
 
 
