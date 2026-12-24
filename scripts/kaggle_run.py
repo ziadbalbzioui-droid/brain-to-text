@@ -6,8 +6,8 @@
     uv run python scripts/kaggle_run.py status gru-01
     uv run python scripts/kaggle_run.py pull gru-01        # results land in runs/gru-01/
 
-`push` packs src/ and configs/ into one private Kaggle script, so the repo can stay private and
-the code of a run is frozen with it. It refuses uncommitted code: every result has a commit.
+`push` packs src/ and configs/ into one private Kaggle script, so the code of
+a run is frozen with it. It refuses uncommitted code: every result has a commit.
 """
 
 import argparse
